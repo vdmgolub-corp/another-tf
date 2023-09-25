@@ -20,6 +20,19 @@ resource "aws_instance" "web_app" {
     volume_size = 1000
     iops        = 800
   }
+
+  ebs_block_device {
+    device_name = "my_data1"
+    volume_size = 1000
+    iops        = 800
+  }
+
+  ebs_block_device {
+    device_name = "my_data2"
+    volume_size = 1000
+    iops        = 800
+    volume_type = "io2"
+  }
 }
 
 resource "aws_ebs_volume" "my_volume" {
