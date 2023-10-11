@@ -28,6 +28,12 @@ resource "aws_ebs_volume" "my_volume" {
   type              = "gp2"
 }
 
+resource "aws_ebs_volume" "my_volume2" {
+  availability_zone = "us-west-2a"
+  size              = 40
+  type              = "gp2"
+}
+
 resource "aws_lambda_function" "hello_world" {
   function_name = "hello_world"
   role          = "arn:aws:lambda:us-east-1:account-id:resource-id"
