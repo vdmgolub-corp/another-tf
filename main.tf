@@ -8,7 +8,7 @@ provider "aws" {
 
 resource "aws_instance" "web_app" {
   ami           = "ami-674cbc1e"
-  instance_type = "m5.4xlarge" # <<<<< Try changing this to m5.8xlarge to compare the costs
+  instance_type = "m5.8xlarge" # <<<<< Try changing this to m5.8xlarge to compare the costs
 
   root_block_device {
     volume_size = 50
@@ -25,6 +25,11 @@ resource "aws_instance" "web_app" {
 resource "aws_ebs_volume" "my_volume" {
   availability_zone = "us-west-2a"
   size              = 40
+  type              = "gp2"
+}
+resource "aws_ebs_volume" "my_volume2" {
+  availability_zone = "us-west-2a"
+  size              = 400
   type              = "gp2"
 }
 
