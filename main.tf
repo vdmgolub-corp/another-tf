@@ -20,6 +20,11 @@ resource "aws_instance" "web_app" {
     volume_size = 2000
     iops        = 800
   }
+  tags ={
+    Environment = "foo"
+    Name = "bar"
+    Example = "CC"
+  }
 }
 
 resource "aws_lambda_function" "hello_world" {
