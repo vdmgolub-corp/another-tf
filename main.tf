@@ -20,7 +20,7 @@ resource "aws_instance" "web_app" {
     volume_size = 2000
     iops        = 800
   }
-  tags {
+  tags = {
     Environment = "foo"
     Name = "bar"
     Example = "CC"
