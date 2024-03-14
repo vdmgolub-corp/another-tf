@@ -21,9 +21,7 @@ resource "aws_instance" "web_app" {
     iops        = 800
   }
   tags = {
-    Environment = "foo"
-    Name = "bar"
-    Example = "CC"
+    Environment = "dev"
   }
 }
 
@@ -37,4 +35,7 @@ resource "aws_lambda_function" "hello_world" {
 
 output "aws_instance_type" {
   value = aws_instance.web_app.instance_type
+  tags = {
+    Environment = "dev"
+  }
 }
