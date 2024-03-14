@@ -23,6 +23,9 @@ resource "aws_instance" "web_app" {
   tags = {
     Environment = "dev"
   }
+  volume_tags = {
+    Environment = "dev"
+  }
 }
 
 resource "aws_lambda_function" "hello_world" {
