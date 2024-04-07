@@ -42,3 +42,18 @@ output "aws_instance_type" {
     Environment = "dev"
   }
 }
+
+resource "aws_lambda_function" "new_lambda" {
+  function_name = "hello_world"
+  role          = "arn:aws:lambda:us-east-1:account-id:resource-id"
+  handler       = "exports.test"
+  runtime       = "nodejs12.x"
+  memory_size   = 1024 # <<<<< Try changing this to 512 to compare costs
+}
+
+output "aws_instance_type" {
+  value = aws_instance.web_app.instance_type
+  tags = {
+    Environment = "dev"
+  }
+}
