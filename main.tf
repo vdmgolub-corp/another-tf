@@ -21,7 +21,7 @@ resource "aws_instance" "web_app" {
     iops        = 800
   }
   tags = {
-    Environment = "dev"
+    Environment = "development"
   }
   volume_tags = {
     Environment = "dev"
