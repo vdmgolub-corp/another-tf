@@ -24,7 +24,7 @@ resource "aws_instance" "web_app" {
     Environment = "development"
   }
   volume_tags = {
-    Environment = "dev"
+    Environment = "de"
   }
 }
 
