@@ -34,6 +34,7 @@ resource "aws_lambda_function" "hello_world" {
   handler       = "exports.test"
   runtime       = "nodejs12.x"
   memory_size   = 10240 # <<<<< Try changing this to 512 to compare costs
+  architectures = ["arm64"]
 }
 
 output "aws_instance_type" {
