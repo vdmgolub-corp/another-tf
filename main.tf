@@ -21,10 +21,12 @@ resource "aws_instance" "web_app" {
     iops        = 800
   }
   tags = {
-    Environment = "dev"
+    Environment = "production"
+    team        = "platform"
   }
   volume_tags = {
-    Environment = "dev"
+    Environment = "production"
+    team        = "platform"
   }
 }
 
@@ -39,7 +41,8 @@ resource "aws_lambda_function" "hello_world" {
 output "aws_instance_type" {
   value = aws_instance.web_app.instance_type
   tags = {
-    Environment = "dev"
+    Environment = "production"
+    team        = "platform"
   }
 }
 
@@ -54,6 +57,7 @@ resource "aws_lambda_function" "new_lambda" {
 output "aws_instance_type" {
   value = aws_instance.web_app.instance_type
   tags = {
-    Environment = "dev"
+    Environment = "production"
+    team        = "platform"
   }
 }
