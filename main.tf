@@ -49,6 +49,7 @@ resource "aws_lambda_function" "new_lambda" {
   handler       = "exports.test"
   runtime       = "nodejs12.x"
   memory_size   = 1024 # <<<<< Try changing this to 512 to compare costs
+  architectures = ["arm64"]
 }
 
 output "aws_instance_type" {
