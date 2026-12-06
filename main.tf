@@ -21,10 +21,10 @@ resource "aws_instance" "web_app" {
     iops        = 800
   }
   tags = {
-    Environment = "dev"
+    Environment = "production"
   }
   volume_tags = {
-    Environment = "dev"
+    Environment = "production"
   }
 }
 
@@ -55,5 +55,15 @@ output "aws_instance_type" {
   value = aws_instance.web_app.instance_type
   tags = {
     Environment = "dev"
+  }
+}
+
+resource "aws_s3_bucket" "demo_assets" {
+  bucket = "demo-assets"
+
+  tags = {
+    Name        = "demo-assets"
+    Environment = "production"
+    team        = "platform"
   }
 }
